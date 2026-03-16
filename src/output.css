@@ -7,19 +7,25 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-amber-300: oklch(87.9% 0.169 91.605);
     --color-green-400: oklch(79.2% 0.209 151.711);
     --color-green-500: oklch(72.3% 0.219 149.579);
     --color-pink-400: oklch(71.8% 0.202 349.761);
     --color-gray-200: oklch(92.8% 0.006 264.531);
+    --color-gray-700: oklch(37.3% 0.034 259.733);
     --color-black: #000;
     --color-white: #fff;
     --spacing: 0.25rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
     --text-4xl: 2.25rem;
     --text-4xl--line-height: calc(2.5 / 2.25);
+    --text-7xl: 4.5rem;
+    --text-7xl--line-height: 1;
     --font-weight-bold: 700;
     --radius-2xl: 1rem;
     --radius-3xl: 1.5rem;
@@ -179,11 +185,32 @@
   .absolute {
     position: absolute;
   }
+  .relative {
+    position: relative;
+  }
+  .top-\[7vh\] {
+    top: 7vh;
+  }
+  .top-\[15vh\] {
+    top: 15vh;
+  }
+  .top-\[17vh\] {
+    top: 17vh;
+  }
   .top-\[21vh\] {
     top: 21vh;
   }
+  .left-\[15vw\] {
+    left: 15vw;
+  }
+  .left-\[30vw\] {
+    left: 30vw;
+  }
   .left-\[45vw\] {
     left: 45vw;
+  }
+  .left-\[50vw\] {
+    left: 50vw;
   }
   .m-20 {
     margin: calc(var(--spacing) * 20);
@@ -191,8 +218,8 @@
   .m-auto {
     margin: auto;
   }
-  .mx-auto {
-    margin-inline: auto;
+  .mx-20 {
+    margin-inline: calc(var(--spacing) * 20);
   }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
@@ -200,23 +227,26 @@
   .mt-2\.5 {
     margin-top: calc(var(--spacing) * 2.5);
   }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
   }
   .mt-7 {
     margin-top: calc(var(--spacing) * 7);
   }
-  .mt-10 {
-    margin-top: calc(var(--spacing) * 10);
+  .mt-11 {
+    margin-top: calc(var(--spacing) * 11);
   }
   .mt-48 {
     margin-top: calc(var(--spacing) * 48);
   }
   .mt-52 {
     margin-top: calc(var(--spacing) * 52);
-  }
-  .mb-10 {
-    margin-bottom: calc(var(--spacing) * 10);
   }
   .ml-3 {
     margin-left: calc(var(--spacing) * 3);
@@ -226,9 +256,6 @@
   }
   .flex {
     display: flex;
-  }
-  .grid {
-    display: grid;
   }
   .table {
     display: table;
@@ -245,6 +272,12 @@
   .h-\[35vh\] {
     height: 35vh;
   }
+  .h-\[100vh\] {
+    height: 100vh;
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
   .w-20 {
     width: calc(var(--spacing) * 20);
   }
@@ -253,9 +286,6 @@
   }
   .w-28 {
     width: calc(var(--spacing) * 28);
-  }
-  .w-44 {
-    width: calc(var(--spacing) * 44);
   }
   .w-52 {
     width: calc(var(--spacing) * 52);
@@ -281,14 +311,17 @@
   .w-\[30vw\] {
     width: 30vw;
   }
+  .w-full {
+    width: 100%;
+  }
   .border-collapse {
     border-collapse: collapse;
   }
   .resize {
     resize: both;
   }
-  .grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .items-center {
+    align-items: center;
   }
   .justify-between {
     justify-content: space-between;
@@ -296,8 +329,26 @@
   .justify-center {
     justify-content: center;
   }
+  .gap-1 {
+    gap: calc(var(--spacing) * 1);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
+  }
+  .gap-6 {
+    gap: calc(var(--spacing) * 6);
   }
   .gap-10 {
     gap: calc(var(--spacing) * 10);
@@ -318,6 +369,9 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
+  .border-amber-300 {
+    border-color: var(--color-amber-300);
+  }
   .border-black {
     border-color: var(--color-black);
   }
@@ -327,14 +381,23 @@
   .bg-gray-200 {
     background-color: var(--color-gray-200);
   }
+  .bg-gray-700 {
+    background-color: var(--color-gray-700);
+  }
   .bg-green-400 {
     background-color: var(--color-green-400);
   }
   .bg-green-500 {
     background-color: var(--color-green-500);
   }
+  .bg-transparent {
+    background-color: transparent;
+  }
   .bg-white {
     background-color: var(--color-white);
+  }
+  .bg-\[url\(\'\/src\/images\/background-image\.png\'\)\] {
+    background-image: url('/src/images/background-image.png');
   }
   .p-2 {
     padding: calc(var(--spacing) * 2);
@@ -345,11 +408,17 @@
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
   .py-1 {
     padding-block: calc(var(--spacing) * 1);
   }
   .py-1\.5 {
     padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
   }
   .pt-3 {
     padding-top: calc(var(--spacing) * 3);
@@ -360,6 +429,10 @@
   .text-center {
     text-align: center;
   }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
   .text-3xl {
     font-size: var(--text-3xl);
     line-height: var(--tw-leading, var(--text-3xl--line-height));
@@ -367,6 +440,10 @@
   .text-4xl {
     font-size: var(--text-4xl);
     line-height: var(--tw-leading, var(--text-4xl--line-height));
+  }
+  .text-7xl {
+    font-size: var(--text-7xl);
+    line-height: var(--tw-leading, var(--text-7xl--line-height));
   }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
@@ -377,6 +454,9 @@
   }
   .text-pink-400 {
     color: var(--color-pink-400);
+  }
+  .text-white {
+    color: var(--color-white);
   }
   .underline {
     text-decoration-line: underline;
@@ -393,6 +473,11 @@
   .max-sm\:left-\[30vw\] {
     @media (width < 40rem) {
       left: 30vw;
+    }
+  }
+  .max-sm\:mx-10 {
+    @media (width < 40rem) {
+      margin-inline: calc(var(--spacing) * 10);
     }
   }
   .max-sm\:mt-2\.5 {
@@ -415,14 +500,29 @@
       margin-left: calc(var(--spacing) * 12);
     }
   }
+  .max-sm\:hidden {
+    @media (width < 40rem) {
+      display: none;
+    }
+  }
   .max-sm\:h-\[35vh\] {
     @media (width < 40rem) {
       height: 35vh;
     }
   }
+  .max-sm\:w-14 {
+    @media (width < 40rem) {
+      width: calc(var(--spacing) * 14);
+    }
+  }
   .max-sm\:w-\[8vw\] {
     @media (width < 40rem) {
       width: 8vw;
+    }
+  }
+  .max-sm\:w-\[13vw\] {
+    @media (width < 40rem) {
+      width: 13vw;
     }
   }
   .max-sm\:w-\[18vw\] {
@@ -435,9 +535,34 @@
       width: 40vw;
     }
   }
+  .max-sm\:w-\[45vw\] {
+    @media (width < 40rem) {
+      width: 45vw;
+    }
+  }
+  .max-sm\:w-\[80vw\] {
+    @media (width < 40rem) {
+      width: 80vw;
+    }
+  }
+  .max-sm\:w-\[100vw\] {
+    @media (width < 40rem) {
+      width: 100vw;
+    }
+  }
+  .max-sm\:w-screen {
+    @media (width < 40rem) {
+      width: 100vw;
+    }
+  }
   .max-sm\:justify-center {
     @media (width < 40rem) {
       justify-content: center;
+    }
+  }
+  .max-sm\:gap-1\.5 {
+    @media (width < 40rem) {
+      gap: calc(var(--spacing) * 1.5);
     }
   }
   .max-sm\:gap-3 {
@@ -450,10 +575,37 @@
       gap: calc(var(--spacing) * 3.5);
     }
   }
+  .max-sm\:p-3 {
+    @media (width < 40rem) {
+      padding: calc(var(--spacing) * 3);
+    }
+  }
+  .max-sm\:px-2 {
+    @media (width < 40rem) {
+      padding-inline: calc(var(--spacing) * 2);
+    }
+  }
+  .max-sm\:text-center {
+    @media (width < 40rem) {
+      text-align: center;
+    }
+  }
+  .max-sm\:text-2xl {
+    @media (width < 40rem) {
+      font-size: var(--text-2xl);
+      line-height: var(--tw-leading, var(--text-2xl--line-height));
+    }
+  }
   .max-sm\:text-3xl {
     @media (width < 40rem) {
       font-size: var(--text-3xl);
       line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+  }
+  .max-sm\:text-4xl {
+    @media (width < 40rem) {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
     }
   }
   .max-sm\:text-sm {
