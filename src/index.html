@@ -1,56 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="/src/output.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trail App</title>
+  <link rel="stylesheet" href="/public/output.css">
 </head>
-<body>
-  <div class="text-center mt-5">
-        <h1 class="text-4xl font-bold">
-          Choose a Trail that <br> Fits you
-        </h1> <br>
-        <p>Wether you're just starting out or chasing summits, find trials tailored to your experience</p>
+<body class="bg-gray-100 p-4 sm:p-8 font-sans">
+
+  <div class="max-w-4xl mx-auto grid sm:grid-cols-2 gap-4 sm:gap-6">
+
+    <!-- Live Navigation -->
+    <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+      <div class="mx-auto w-36 sm:w-44 bg-gray-900 rounded-[1.5rem] sm:rounded-[2rem] p-1.5 sm:p-2">
+        <div class="bg-[#c8d9a0] rounded-[1.2rem] sm:rounded-[1.5rem] h-52 sm:h-64 relative">
+          <div class="absolute bottom-2 sm:bottom-3 inset-x-1.5 sm:inset-x-2 bg-white rounded-lg sm:rounded-xl p-1.5 sm:p-2 text-center">
+            <div class="flex justify-around text-[10px] sm:text-xs mb-1.5 sm:mb-2">
+              <div><p class="font-semibold">04:32:16</p><p class="text-[8px] sm:text-[10px] text-gray-400">Duration</p></div>
+              <div class="bg-gray-100 px-2 sm:px-3 rounded-full"><p class="font-semibold">420 M</p></div>
+              <div><p class="font-semibold">12.4 KM</p><p class="text-[8px] sm:text-[10px] text-gray-400">Distance</p></div>
+            </div>
+            <div class="flex gap-1.5 sm:gap-2 text-[8px] sm:text-[10px]">
+              <button class="flex-1 py-0.5 sm:py-1 border border-red-300 text-red-500 rounded-full">End</button>
+              <button class="flex-1 py-0.5 sm:py-1 bg-[#c5e636] rounded-full">Pause</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="text-base sm:text-lg font-semibold mt-4 sm:mt-5">Live Navigation</h3>
+      <p class="text-gray-500 text-xs sm:text-sm">Track your route in real-time and mark rest stops along the way</p>
     </div>
 
-    <div class="m-20 flex gap-10">
-
-        <div>
-            <img src="/src/images/first.png" alt="">
-            <div class="p-3"><button class="border rounded-full h-8 bg-white w-20 font-bold ">Rookie</button></div>
-            <h2 class="p-2 font-bold">Mount Bromo Sunrise Trial</h2>
-            <p class="p-2">Perfect for first-time trekkers</p>
-            <p class="p-2"><i class="fa-solid fa-mountain"></i><i class="fa-solid fa-arrow-up"></i>248 elevation gain</p>
-            <p class="p-2"><i class="fa-brands fa-scribd"></i> 5,3 km trail length</p>
-
+    <!-- Compass -->
+    <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center">
+      <div class="w-40 h-40 sm:w-52 sm:h-52 rounded-full bg-gradient-to-b from-gray-700 to-gray-900 p-3 sm:p-4 relative">
+        <div class="w-full h-full rounded-full bg-gradient-to-b from-gray-800 to-black flex items-center justify-center">
+          <span class="absolute top-4 sm:top-6 text-white font-bold text-sm sm:text-base">N</span>
+          <span class="absolute bottom-4 sm:bottom-6 text-gray-500 font-bold text-sm sm:text-base">S</span>
+          <span class="absolute left-4 sm:left-6 text-gray-500 font-bold text-sm sm:text-base">W</span>
+          <span class="absolute right-4 sm:right-6 text-gray-500 font-bold text-sm sm:text-base">E</span>
+          <div class="w-5 sm:w-6 h-px bg-gray-600"></div>
+          <div class="absolute w-px h-5 sm:h-6 bg-gray-600"></div>
+          <div class="absolute top-1.5 sm:top-2 w-0 h-0 border-x-[6px] sm:border-x-8 border-x-transparent border-b-[10px] sm:border-b-[12px] border-b-red-500"></div>
         </div>
-
-         <div class="">
-            <img src="/src/images/second.png" alt="">
-           <div class="p-3 font-bold"> <button class=" border rounded-full h-8 bg-white w-28 font-bold">Intermediate</button></div>
-            <h2 class="p-2 font-bold">Ciremai Via Palutungan</h2>
-            <p class="p-2">Perfect for first-time trekkers</p>
-            <p class="p-2"><i class="fa-solid fa-mountain"></i><i class="fa-solid fa-arrow-up"></i>248 elevation gain</p>
-            <p class="p-2"><i class="fa-brands fa-scribd"></i> 5,3 km trail length</p>
-
-        </div>
-
-         <div class="">
-            <img src="/src/images/third.png" alt="">
-            <div class="p-3"><button class=" border rounded-full h-8 bg-white w-24 font-bold">Advanced</button></div>
-            <h2 class="p-2 font-bold">Rinjani Crater Rim Loop</h2>
-            <p class="p-2">Perfect for first-time trekkers</p>
-            <p class="p-2"><i class="fa-solid fa-mountain"></i><i class="fa-solid fa-arrow-up"></i>248 elevation gain</p>
-            <p class="p-2"><i class="fa-brands fa-scribd"></i> 5,3 km trail length</p> 
-
-        </div>
-
-
+      </div>
+      <h3 class="text-base sm:text-lg font-semibold mt-4 sm:mt-5">Offline Maps & Compass</h3>
+      <p class="text-gray-500 text-xs sm:text-sm">Always accessible, no signal required</p>
     </div>
 
-    <div class="text-center">
-        <button class="border rounded-full bg-green-500 text-black w-52 h-12 font-bold">Find More Adventures</button>
+    <!-- Weather -->
+    <div class="bg-[#d4e157] rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+      <p class="text-5xl sm:text-6xl font-light">61°</p>
+      <p class="font-medium text-sm sm:text-base">AM Clouds / PM Sun</p>
+      <p class="text-xs sm:text-sm text-gray-700">H:61° L:50°</p>
+      <div class="mt-3 sm:mt-4 bg-white/30 rounded-lg sm:rounded-xl p-2 sm:p-3 grid grid-cols-7 text-center text-xs sm:text-sm">
+        <span class="text-[10px] sm:text-xs text-gray-600">F</span><span class="text-[10px] sm:text-xs text-gray-600">S</span><span class="text-[10px] sm:text-xs text-gray-600">S</span><span class="text-[10px] sm:text-xs text-gray-600">M</span><span class="text-[10px] sm:text-xs text-gray-600">T</span><span class="text-[10px] sm:text-xs text-gray-600">W</span><span class="text-[10px] sm:text-xs text-gray-600">T</span>
+        <span>26</span><span>27</span><span>28</span><span class="bg-gray-800 text-white rounded-full">29</span><span>30</span><span>31</span><span>1</span>
+      </div>
+      <h3 class="text-base sm:text-lg font-semibold mt-4 sm:mt-5">Weather Conditions</h3>
+      <p class="text-xs sm:text-sm text-gray-700">Get live weather updates for trail conditions.</p>
     </div>
+
+    <!-- Custom Routes -->
+    <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+      <div class="bg-[#c8d9a0] rounded-xl sm:rounded-2xl h-40 sm:h-48 relative">
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 150">
+          <path d="M30,120 Q40,80 80,90 Q120,100 130,60 Q140,30 180,50" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <path d="M30,120 Q40,80 80,90 Q120,100 130,60 Q140,30 180,50" fill="none" stroke="#7c8fea" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="30" cy="120" r="5" fill="white" stroke="#86a855" stroke-width="2"/>
+        </svg>
+        <div class="absolute bottom-1.5 sm:bottom-2 inset-x-1.5 sm:inset-x-2 bg-gray-900/90 rounded-md sm:rounded-lg p-1.5 sm:p-2 flex justify-around text-white text-[10px] sm:text-xs text-center">
+          <div><p class="font-semibold">04:32:16</p><p class="text-[6px] sm:text-[8px] text-gray-400">Duration</p></div>
+          <div class="w-px bg-gray-700"></div>
+          <div><p class="font-semibold">12.4 KM</p><p class="text-[6px] sm:text-[8px] text-gray-400">Distance</p></div>
+          <div class="w-px bg-gray-700"></div>
+          <div><p class="font-semibold">12 H</p><p class="text-[6px] sm:text-[8px] text-gray-400">ETA</p></div>
+        </div>
+      </div>
+      <h3 class="text-base sm:text-lg font-semibold mt-4 sm:mt-5">Custom Routes</h3>
+      <p class="text-gray-500 text-xs sm:text-sm">Create and save personalized routes that match your adventure</p>
+    </div>
+
+  </div>
 </body>
 </html>
